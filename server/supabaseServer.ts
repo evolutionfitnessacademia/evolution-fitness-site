@@ -136,23 +136,15 @@ export function getServerSupabaseClient(accessToken?: string): SupabaseClient | 
 }
 
 /**
- * Decodifica o payload do JWT sem validar assinatura (usado para extrair claims e email do admin).
- */
-function parseJwtPayload(token: string): { sub?: string; email?: string; exp?: number; user_metadata?: any } | null {
-  try {
-    const parts = token.split('.');
-    if (parts.length !== 3) return null;
-    const base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
-    const jsonStr = Buffer.from(base64, 'base64').toString('utf-8');
-    return JSON.parse(jsonStr);
-  } catch {
-    return null;
-  }
-}
-
-/**
  * Extrai o token de autenticação de cabeçalhos ou cookies e valida
  * se pertence ao usuário administrador oficial.
+ *
+ * A validação é feita sempre no Supabase Auth (supabase.auth.getUser),
+ * que confere a assinatura do token. Nunca aceitar um token apenas
+ * decodificando o payload do JWT: sem verificação de assinatura,
+ * qualquer pessoa poderia forjar um token com o e-mail do admin.
+ * Se o Supabase estiver indisponível ou não configurado, o acesso
+ * é negado (fail-closed).
  */
 export async function authenticateAdminRequest(
   req: Request
@@ -179,64 +171,14 @@ export async function authenticateAdminRequest(
 
   const supabase = getServerSupabaseClient();
   if (!supabase) {
-    // Se o cliente não pode ser instanciado mas o token é JWT do admin válido
-    const payload = parseJwtPayload(token);
-    if (
-      payload &&
-      payload.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase() &&
-      payload.exp &&
-      payload.exp * 1000 > Date.now()
-    ) {
-      return {
-        user: {
-          id: payload.sub || 'admin',
-          email: payload.email,
-          displayName:
-            payload.user_metadata?.full_name ||
-            payload.user_metadata?.name ||
-            'Administrador Evolution',
-        },
-        token,
-      };
-    }
+    // Sem Supabase configurado não há como validar a assinatura:
+    // negar o acesso em vez de confiar no payload do token.
     return null;
   }
 
   try {
     const { data: { user }, error } = await supabase.auth.getUser(token);
     if (error || !user) {
-      const errorMsg = error?.message || '';
-      const isConnectionError =
-        errorMsg.toLowerCase().includes('fetch failed') ||
-        errorMsg.toLowerCase().includes('network') ||
-        errorMsg.toLowerCase().includes('timeout') ||
-        errorMsg.toLowerCase().includes('enotfound');
-
-      // Se falhou por instabilidade de rede mas o token possui JWT válido do admin oficial
-      if (isConnectionError) {
-        const payload = parseJwtPayload(token);
-        if (
-          payload &&
-          payload.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase() &&
-          payload.exp &&
-          payload.exp * 1000 > Date.now()
-        ) {
-          const verifiedUser = {
-            id: payload.sub || 'admin',
-            email: payload.email,
-            displayName:
-              payload.user_metadata?.full_name ||
-              payload.user_metadata?.name ||
-              'Administrador Evolution',
-          };
-          registerVerifiedToken(token, { id: verifiedUser.id, email: verifiedUser.email });
-          return {
-            user: verifiedUser,
-            token,
-          };
-        }
-      }
-
       verifiedTokensCache.delete(token);
       return null;
     }
@@ -266,26 +208,6 @@ export async function authenticateAdminRequest(
     };
   } catch (err: any) {
     console.error('[Server Supabase] Erro ao validar token do usuário:', err);
-    // Em caso de exceção de rede não tratada, verifica o JWT estruturado
-    const payload = parseJwtPayload(token);
-    if (
-      payload &&
-      payload.email?.toLowerCase() === ADMIN_EMAIL.toLowerCase() &&
-      payload.exp &&
-      payload.exp * 1000 > Date.now()
-    ) {
-      return {
-        user: {
-          id: payload.sub || 'admin',
-          email: payload.email,
-          displayName:
-            payload.user_metadata?.full_name ||
-            payload.user_metadata?.name ||
-            'Administrador Evolution',
-        },
-        token,
-      };
-    }
     return null;
   }
 }
