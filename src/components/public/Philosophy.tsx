@@ -1,5 +1,5 @@
 import React from 'react';
-import { Target, Users, Sparkles, CheckCircle, ShieldCheck, Heart } from 'lucide-react';
+import { ArrowRight, MessageCircle } from 'lucide-react';
 import { ContactInfo } from '../../types';
 
 interface PhilosophyProps {
@@ -8,117 +8,117 @@ interface PhilosophyProps {
 
 export const Philosophy: React.FC<PhilosophyProps> = ({ contact }) => {
   const whatsappUrl = `https://wa.me/${contact.whatsappNumber}?text=${encodeURIComponent(
-    'Olá! Gostaria de agendar uma visita e conhecer a Academia Evolution Fitness.'
+    'Olá! Gostaria de agendar uma visita e conhecer o acompanhamento da Academia Evolution Fitness.'
   )}`;
 
   return (
-    <section id="acompanhamento" className="py-24 sm:py-28 md:py-32 lg:py-36 bg-[#0E0E12] border-t border-[#1C1C24]">
+    <section id="acompanhamento" className="py-24 sm:py-28 md:py-32 bg-[#0B0B0E] border-t border-[#1A1A22]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Core Message */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          {/* Left Column: Core Message & Human Philosophy */}
           <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16161F] border border-[#262633] text-xs sm:text-[13px] font-semibold text-[#D4D4D8] tracking-[0.06em] uppercase mb-5">
-              <Heart className="w-3.5 h-3.5 text-[#C8102E]" />
-              <span>Acompanhamento Próximo</span>
-            </div>
+            <span className="text-[11px] sm:text-xs font-semibold text-[#C8102E] tracking-[0.08em] uppercase block mb-3 font-sans">
+              Acompanhamento Próximo • Três Rios
+            </span>
 
-            <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.625rem] font-bold text-white tracking-[-0.025em] font-display leading-[1.2] mb-6">
-              Você nunca treina sozinho: acompanhamento de verdade em cada etapa
+            <h2 className="text-[1.875rem] sm:text-[2.25rem] lg:text-[2.625rem] font-bold text-white tracking-[-0.028em] font-display leading-[1.14] mb-6">
+              Aqui, você é chamado pelo nome e nunca treina desamparado
             </h2>
 
-            <p className="text-base sm:text-lg text-[#A1A1AA] leading-[1.8] mb-10 font-normal">
-              Na Academia Evolution Fitness, acreditamos que resultados sustentáveis não vêm de fórmulas mágicas, mas do compromisso diário, da técnica correta e do suporte humano de instrutores que conhecem suas metas e limitações.
+            <p className="text-base sm:text-[1.0625rem] text-[#CBD5E1] leading-[1.65] mb-5 font-normal">
+              A maioria das pessoas desiste da academia não por falta de vontade, mas pela sensação de estar perdida ou invisível em salões lotados. Na Evolution Fitness, entendemos que o maior incentivo para a constância é saber exatamente o que fazer e ter com quem contar.
             </p>
 
-            <div className="space-y-6 mb-10">
-              <div className="flex items-start gap-3.5">
-                <CheckCircle className="w-5 h-5 text-[#C8102E] shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-base sm:text-lg font-semibold text-white mb-1">Orientação técnica contínua</h4>
-                  <p className="text-sm sm:text-[15px] text-[#A1A1AA] leading-[1.65] font-normal">
-                    Correção de postura e execução de movimentos para treinar com máxima segurança e eficiência.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <CheckCircle className="w-5 h-5 text-[#C8102E] shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-base sm:text-lg font-semibold text-white mb-1">Ambiente acolhedor e integrador</h4>
-                  <p className="text-sm sm:text-[15px] text-[#A1A1AA] leading-[1.65] font-normal">
-                    Aqui você se sente parte de uma comunidade que incentiva e celebra o progresso de cada um.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-3.5">
-                <CheckCircle className="w-5 h-5 text-[#C8102E] shrink-0 mt-1" />
-                <div>
-                  <h4 className="text-base sm:text-lg font-semibold text-white mb-1">Foco em saúde e qualidade de vida</h4>
-                  <p className="text-sm sm:text-[15px] text-[#A1A1AA] leading-[1.65] font-normal">
-                    Mais do que estética, promovemos disposição, energia mental e longevidade para o seu dia a dia.
-                  </p>
-                </div>
-              </div>
-            </div>
+            <p className="text-[0.9375rem] sm:text-base text-[#94A3B8] leading-[1.65] mb-8 font-normal">
+              Nossos professores circulam ativamente pelo salão de musculação. Se a postura estiver desalinhada ou a carga inadequada, nós orientamos com gentileza e respeito à sua integridade física.
+            </p>
 
             <a
+              id="philosophy-whatsapp-cta"
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2.5 bg-[#C8102E] hover:bg-[#A60D24] text-white px-7 py-4 rounded-xl font-semibold text-sm sm:text-base tracking-[0.01em] transition-all shadow-md active:scale-95"
+              className="inline-flex items-center justify-center gap-2.5 bg-[#C8102E] hover:bg-[#A60D24] text-white px-7 py-3.5 sm:py-4 rounded-xl font-semibold text-[14px] sm:text-[15px] tracking-[0.01em] transition-all shadow-md active:scale-[0.98]"
             >
-              <ShieldCheck className="w-4 h-4" />
-              <span>Conhecer de Perto pelo WhatsApp</span>
+              <MessageCircle className="w-5 h-5" />
+              <span>Conhecer o Acompanhamento</span>
+              <ArrowRight className="w-4 h-4 ml-0.5" />
             </a>
           </div>
 
-          {/* Right Column: Key Commitments Card */}
+          {/* Right Column: How it happens in practice (Editorial Stages, No AI Cards) */}
           <div className="lg:col-span-6">
-            <div className="p-8 sm:p-10 rounded-2xl bg-[#14141B] border border-[#20202A] relative overflow-hidden">
-              <h3 className="text-xl sm:text-2xl font-semibold text-white font-display tracking-[-0.015em] mb-7">
-                Nosso Compromisso com Você
-              </h3>
+            <div className="border border-[#1E1E26] rounded-2xl p-7 sm:p-9 bg-[#101015]">
+              <div className="pb-5 mb-6 border-b border-[#1A1A22]">
+                <span className="text-[11px] sm:text-xs font-semibold text-[#71717A] tracking-[0.08em] uppercase block mb-1 font-sans">
+                  Na Prática
+                </span>
+                <h3 className="text-[1.25rem] sm:text-[1.375rem] font-semibold text-white font-display tracking-[-0.02em]">
+                  Como funciona o seu acompanhamento
+                </h3>
+              </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
-                <div className="p-5 rounded-xl bg-[#181822] border border-[#262634]">
-                  <Target className="w-6 h-6 text-[#C8102E] mb-3" />
-                  <h4 className="text-sm sm:text-base font-semibold text-white mb-1.5">Evolução Real</h4>
-                  <p className="text-xs sm:text-[13.5px] text-[#A1A1AA] leading-relaxed font-normal">
-                    Respeito aos seus limites para que o seu progresso seja duradouro e consistente.
-                  </p>
+              <div className="space-y-6 sm:space-y-7">
+                <div className="flex items-start gap-4">
+                  <span className="text-xs font-bold text-[#C8102E] font-sans tracking-widest pt-1">
+                    01
+                  </span>
+                  <div>
+                    <h4 className="text-[1.0625rem] font-semibold text-white font-display tracking-[-0.015em] mb-1">
+                      Chegada e Boas-Vindas
+                    </h4>
+                    <p className="text-sm sm:text-[0.9375rem] text-[#A1A1AA] leading-[1.6] font-normal">
+                      Conversamos sobre seu histórico de saúde, lesões prévias e objetivos reais, apresentando os espaços da academia com calma.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="p-5 rounded-xl bg-[#181822] border border-[#262634]">
-                  <Users className="w-6 h-6 text-[#C8102E] mb-3" />
-                  <h4 className="text-sm sm:text-base font-semibold text-white mb-1.5">Pertencimento</h4>
-                  <p className="text-xs sm:text-[13.5px] text-[#A1A1AA] leading-relaxed font-normal">
-                    Um ambiente amigável onde você é reconhecido pelo nome e acolhido com atenção.
-                  </p>
+                <div className="flex items-start gap-4">
+                  <span className="text-xs font-bold text-[#C8102E] font-sans tracking-widest pt-1">
+                    02
+                  </span>
+                  <div>
+                    <h4 className="text-[1.0625rem] font-semibold text-white font-display tracking-[-0.015em] mb-1">
+                      Prescrição Sob Medida
+                    </h4>
+                    <p className="text-sm sm:text-[0.9375rem] text-[#A1A1AA] leading-[1.6] font-normal">
+                      Seu programa de treino é estruturado para a sua rotina e dias disponíveis, evitando excessos e respeitando a biomecânica.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="p-5 rounded-xl bg-[#181822] border border-[#262634]">
-                  <ShieldCheck className="w-6 h-6 text-[#C8102E] mb-3" />
-                  <h4 className="text-sm sm:text-base font-semibold text-white mb-1.5">Profissionalismo</h4>
-                  <p className="text-xs sm:text-[13.5px] text-[#A1A1AA] leading-relaxed font-normal">
-                    Dedicação e seriedade na orientação dos exercícios para preservar a sua saúde.
-                  </p>
+                <div className="flex items-start gap-4">
+                  <span className="text-xs font-bold text-[#C8102E] font-sans tracking-widest pt-1">
+                    03
+                  </span>
+                  <div>
+                    <h4 className="text-[1.0625rem] font-semibold text-white font-display tracking-[-0.015em] mb-1">
+                      Correção Postural em Sala
+                    </h4>
+                    <p className="text-sm sm:text-[0.9375rem] text-[#A1A1AA] leading-[1.6] font-normal">
+                      Durante todo o seu treino, instrutores estão por perto para ajustar aparelhos, demonstrar pegadas e prevenir lesões.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="p-5 rounded-xl bg-[#181822] border border-[#262634]">
-                  <Sparkles className="w-6 h-6 text-[#C8102E] mb-3" />
-                  <h4 className="text-sm sm:text-base font-semibold text-white mb-1.5">Autoestima</h4>
-                  <p className="text-xs sm:text-[13.5px] text-[#A1A1AA] leading-relaxed font-normal">
-                    Conquista de bem-estar corporal, disposição diária e autoconfiança renovada.
-                  </p>
+                <div className="flex items-start gap-4">
+                  <span className="text-xs font-bold text-[#C8102E] font-sans tracking-widest pt-1">
+                    04
+                  </span>
+                  <div>
+                    <h4 className="text-[1.0625rem] font-semibold text-white font-display tracking-[-0.015em] mb-1">
+                      Progressão Saudável
+                    </h4>
+                    <p className="text-sm sm:text-[0.9375rem] text-[#A1A1AA] leading-[1.6] font-normal">
+                      Conforme você ganha força e condicionamento, os exercícios são atualizados para manter o estímulo constante e seguro.
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#20202A] flex items-center justify-between">
-                <span className="text-xs font-semibold text-[#A1A1AA] uppercase tracking-[0.08em]">
-                  Academia Evolution Fitness
-                </span>
-                <span className="text-xs text-[#CBD5E1]">Três Rios - RJ</span>
+              <div className="pt-6 mt-6 border-t border-[#1A1A22] flex items-center justify-between text-xs sm:text-[13px] text-[#71717A]">
+                <span>Salão de musculação com professores</span>
+                <span className="text-[#A1A1AA]">Segunda a Sexta • 06h às 22h</span>
               </div>
             </div>
           </div>
@@ -127,3 +127,4 @@ export const Philosophy: React.FC<PhilosophyProps> = ({ contact }) => {
     </section>
   );
 };
+

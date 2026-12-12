@@ -3,6 +3,7 @@ export interface HeroContent {
   subtitle: string;
   primaryButtonText: string;
   secondaryButtonText: string;
+  imageUrl?: string;
 }
 
 export interface AboutContent {

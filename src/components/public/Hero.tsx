@@ -1,5 +1,5 @@
 import React from 'react';
-import { MessageCircle, ArrowRight, MapPin, CheckCircle2, Shield } from 'lucide-react';
+import { MessageCircle, ArrowRight, MapPin } from 'lucide-react';
 import { HeroContent, ContactInfo } from '../../types';
 
 interface HeroProps {
@@ -18,12 +18,28 @@ export const Hero: React.FC<HeroProps> = ({ hero, contact }) => {
     }
   };
 
+  const heroImage =
+    hero.imageUrl ||
+    'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85';
+
   return (
     <section id="inicio" className="relative pt-28 pb-14 sm:pt-32 sm:pb-16 md:pt-36 md:pb-18 lg:pt-36 lg:pb-20 overflow-hidden bg-[#0B0B0E]">
-      {/* Subtle architectural background ambiance */}
-      <div className="absolute inset-0 pointer-events-none opacity-20">
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[450px] bg-[#C8102E]/10 blur-[140px] rounded-full"></div>
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#14141B_1px,transparent_1px),linear-gradient(to_bottom,#14141B_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+      {/* Real Photography Background with Subtle Cinematic Slow Motion */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none select-none">
+        {/* Photographic layer: natural brightness & depth with hardware-accelerated subtle drift */}
+        <img
+          src={heroImage}
+          alt="Ambiente real de musculação e treinos da Academia Evolution Fitness em Três Rios"
+          className="w-full h-full object-cover object-[center_30%] sm:object-[center_25%] md:object-center brightness-[0.78] contrast-[1.05] saturate-[0.95] max-sm:animate-none animate-hero-cinematic"
+          loading="eager"
+        />
+
+        {/* Balanced Translucent Overlays: Ensures clear visibility of the gym while securing 100% text legibility */}
+        {/* Left-to-right directional shade: supports headline readability on the left, clear view of the academy space on the center/right */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0B0B0E]/92 via-[#0B0B0E]/65 to-[#0B0B0E]/25 sm:to-[#0B0B0E]/15"></div>
+
+        {/* Top and bottom subtle structural blending */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#0B0B0E]/75 via-transparent via-50% to-[#0B0B0E]"></div>
       </div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -32,7 +48,7 @@ export const Hero: React.FC<HeroProps> = ({ hero, contact }) => {
           {/* Location & Academy Badge */}
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14141A] border border-[#22222D] mb-5 sm:mb-6">
             <MapPin className="w-3.5 h-3.5 text-[#C8102E]" />
-            <span className="text-xs sm:text-[13px] font-semibold text-[#D4D4D8] tracking-[0.06em] uppercase">
+            <span className="text-[11px] sm:text-xs font-semibold text-[#D4D4D8] tracking-[0.08em] uppercase">
               Três Rios - RJ • {contact.address}
             </span>
           </div>
@@ -40,7 +56,7 @@ export const Hero: React.FC<HeroProps> = ({ hero, contact }) => {
           {/* Main Headline (H1: dominant, editorial, elegant line-height) */}
           <h1
             id="hero-headline"
-            className="text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] xl:text-[3.875rem] font-bold tracking-[-0.035em] text-white font-display leading-[1.12] sm:leading-[1.08]"
+            className="text-[2.375rem] sm:text-[2.75rem] md:text-[3.25rem] lg:text-[3.5rem] xl:text-[3.75rem] font-bold tracking-[-0.035em] text-white font-display leading-[1.08] sm:leading-[1.06]"
           >
             {hero.headline || 'Cada treino é um passo na sua evolução.'}
           </h1>
@@ -52,7 +68,7 @@ export const Hero: React.FC<HeroProps> = ({ hero, contact }) => {
           <div className="lg:col-span-7 xl:col-span-8 flex flex-col justify-between">
             <p
               id="hero-subtitle"
-              className="text-base sm:text-lg lg:text-[1.125rem] text-[#A1A1AA] leading-[1.75] font-normal max-w-2xl mb-7 sm:mb-9"
+              className="text-base sm:text-[1.0625rem] lg:text-[1.125rem] text-[#A1A1AA] leading-[1.65] font-normal max-w-2xl mb-7 sm:mb-8"
             >
               {hero.subtitle}
             </p>
@@ -64,18 +80,18 @@ export const Hero: React.FC<HeroProps> = ({ hero, contact }) => {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2.5 bg-[#C8102E] hover:bg-[#A60D24] text-white px-8 py-3.5 sm:py-4 rounded-xl font-semibold text-sm sm:text-base tracking-[0.01em] whitespace-nowrap transition-all shadow-md active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2.5 bg-[#C8102E] hover:bg-[#A60D24] text-white px-7 py-3.5 sm:py-4 rounded-xl font-semibold text-[14px] sm:text-[15px] tracking-[0.01em] whitespace-nowrap transition-all shadow-md active:scale-[0.98]"
               >
                 <MessageCircle className="w-5 h-5" />
-                <span>{hero.primaryButtonText || 'FALAR NO WHATSAPP'}</span>
+                <span>{hero.primaryButtonText || 'Falar no WhatsApp'}</span>
               </a>
 
               <button
                 id="hero-modalities-btn"
                 onClick={scrollToModalities}
-                className="inline-flex items-center justify-center gap-2 bg-[#14141B] hover:bg-[#1A1A24] text-[#E2E8F0] hover:text-white border border-[#242432] px-7 py-3.5 sm:py-4 rounded-xl font-semibold text-sm sm:text-base whitespace-nowrap transition-all cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 bg-[#14141B] hover:bg-[#1A1A24] text-[#E2E8F0] hover:text-white border border-[#242432] px-6 py-3.5 sm:py-4 rounded-xl font-semibold text-[14px] sm:text-[15px] whitespace-nowrap transition-all cursor-pointer"
               >
-                <span>{hero.secondaryButtonText || 'VER MODALIDADES'}</span>
+                <span>{hero.secondaryButtonText || 'Ver Modalidades'}</span>
                 <ArrowRight className="w-4 h-4 text-[#C8102E]" />
               </button>
             </div>
@@ -83,9 +99,9 @@ export const Hero: React.FC<HeroProps> = ({ hero, contact }) => {
 
           {/* Right Column: Editorial Brand Highlight (Discreet, Institutional, Non-Dashboard) */}
           <div className="lg:col-span-5 xl:col-span-4">
-            <div className="rounded-2xl bg-[#121217]/90 border border-[#1E1E26] p-6 sm:p-7 relative">
+            <div className="rounded-2xl bg-[#121217]/80 backdrop-blur-md border border-[#242432]/90 p-6 sm:p-7 relative shadow-2xl">
               <div className="mb-5">
-                <span className="text-[11px] font-semibold text-[#C8102E] tracking-[0.14em] uppercase block mb-1 font-sans">
+                <span className="text-[11px] font-semibold text-[#C8102E] tracking-[0.08em] uppercase block mb-1 font-sans">
                   Institucional • Três Rios
                 </span>
                 <h2 className="text-base sm:text-lg font-bold text-white font-display tracking-tight">
@@ -93,7 +109,7 @@ export const Hero: React.FC<HeroProps> = ({ hero, contact }) => {
                 </h2>
               </div>
 
-              <p className="text-xs sm:text-[13px] text-[#A1A1AA] leading-relaxed mb-5 font-normal">
+              <p className="text-xs sm:text-[13px] text-[#A1A1AA] leading-[1.65] mb-5 font-normal">
                 Estrutura pensada para treinos consistentes, com professores disponíveis em sala para orientar a execução de cada exercício.
               </p>
 
@@ -115,34 +131,43 @@ export const Hero: React.FC<HeroProps> = ({ hero, contact }) => {
           </div>
         </div>
 
-        {/* Value Propositions / Differentials below the CTA (Clean, balanced horizontal banner) */}
-        <div className="pt-6 sm:pt-8 border-t border-[#1A1A22]">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-5">
-            <div className="py-4 px-5 sm:py-4.5 sm:px-6 rounded-xl bg-[#121217]/70 border border-[#1E1E26] flex items-center gap-3.5 transition-colors hover:border-[#2C2C38]">
-              <div className="w-9 h-9 rounded-lg bg-[#181822] border border-[#242432] flex items-center justify-center shrink-0 text-[#C8102E]">
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <span className="text-xs sm:text-[14px] font-medium text-[#E2E8F0] leading-snug">
-                Acompanhamento próximo e individualizado
+        {/* Editorial Value Strip (Clean, authentic typographic rhythm without AI icon cards) */}
+        <div className="pt-8 sm:pt-10 border-t border-[#1A1A22]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 lg:gap-10">
+            <div>
+              <span className="text-[11px] font-semibold text-[#C8102E] tracking-[0.08em] uppercase block mb-1.5 font-sans">
+                01 / Presença em Sala
               </span>
+              <h3 className="text-[1.0625rem] font-semibold text-white tracking-[-0.015em] mb-1">
+                Orientação atenta e próxima
+              </h3>
+              <p className="text-sm text-[#94A3B8] leading-[1.6] font-normal">
+                Professores disponíveis no salão durante todo o horário para tirar dúvidas, ajustar cargas e corrigir a postura.
+              </p>
             </div>
 
-            <div className="py-4 px-5 sm:py-4.5 sm:px-6 rounded-xl bg-[#121217]/70 border border-[#1E1E26] flex items-center gap-3.5 transition-colors hover:border-[#2C2C38]">
-              <div className="w-9 h-9 rounded-lg bg-[#181822] border border-[#242432] flex items-center justify-center shrink-0 text-[#C8102E]">
-                <Shield className="w-4 h-4" />
-              </div>
-              <span className="text-xs sm:text-[14px] font-medium text-[#E2E8F0] leading-snug">
-                Ambiente acolhedor e humanizado
+            <div>
+              <span className="text-[11px] font-semibold text-[#C8102E] tracking-[0.08em] uppercase block mb-1.5 font-sans">
+                02 / Treino no Seu Ritmo
               </span>
+              <h3 className="text-[1.0625rem] font-semibold text-white tracking-[-0.015em] mb-1">
+                Ambiente acolhedor e seguro
+              </h3>
+              <p className="text-sm text-[#94A3B8] leading-[1.6] font-normal">
+                Estrutura pensada para você treinar com tranquilidade, seja dando os primeiros passos ou buscando alto rendimento.
+              </p>
             </div>
 
-            <div className="py-4 px-5 sm:py-4.5 sm:px-6 rounded-xl bg-[#121217]/70 border border-[#1E1E26] flex items-center gap-3.5 transition-colors hover:border-[#2C2C38]">
-              <div className="w-9 h-9 rounded-lg bg-[#181822] border border-[#242432] flex items-center justify-center shrink-0 text-[#C8102E]">
-                <CheckCircle2 className="w-4 h-4" />
-              </div>
-              <span className="text-xs sm:text-[14px] font-medium text-[#E2E8F0] leading-snug">
-                Musculação e aulas dinâmicas em grupo
+            <div>
+              <span className="text-[11px] font-semibold text-[#C8102E] tracking-[0.08em] uppercase block mb-1.5 font-sans">
+                03 / Grade Semanal
               </span>
+              <h3 className="text-[1.0625rem] font-semibold text-white tracking-[-0.015em] mb-1">
+                Flexibilidade no Centro
+              </h3>
+              <p className="text-sm text-[#94A3B8] leading-[1.6] font-normal">
+                Acesso livre das 06:00 às 22:00 de segunda a sexta e aos sábados das 08:00 às 13:00, na Rua Doutor Valmir Peçanha, 50.
+              </p>
             </div>
           </div>
         </div>

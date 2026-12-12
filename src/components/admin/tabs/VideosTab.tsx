@@ -12,7 +12,7 @@ import {
   Link2,
 } from 'lucide-react';
 import { VideoItem } from '../../../types';
-import { updateVideos, uploadMediaFile } from '../../../services/dataService';
+import { updateVideos, uploadMediaFile, deleteMediaFile } from '../../../services/dataService';
 import { ConfirmModal } from '../ConfirmModal';
 
 interface VideosTabProps {
@@ -178,6 +178,14 @@ export const VideosTab: React.FC<VideosTabProps> = ({ videos, onShowToast }) => 
 
   const confirmDelete = async () => {
     if (!deleteTargetId) return;
+
+    const target = items.find((v) => v.id === deleteTargetId);
+    if (target?.url && target.type === 'upload') {
+      deleteMediaFile(target.url).catch(() => {});
+    }
+    if (target?.coverImage) {
+      deleteMediaFile(target.coverImage).catch(() => {});
+    }
 
     const newItems = items
       .filter((v) => v.id !== deleteTargetId)

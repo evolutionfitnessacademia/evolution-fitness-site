@@ -37,18 +37,39 @@ export default function App() {
       setCurrentUser(user);
     });
 
-    // Check if initial hash is #admin
-    if (window.location.hash === '#admin') {
-      if (getCurrentUser()) {
-        setCurrentView('admin-panel');
-      } else {
+    const handleRouteFromUrl = () => {
+      const hash = window.location.hash || '';
+      const search = window.location.search || '';
+
+      const isRecovery =
+        hash.includes('recovery') ||
+        hash.includes('access_token=') ||
+        search.includes('code=') ||
+        search.includes('recovery') ||
+        search.includes('reset_password') ||
+        search.includes('type=recovery');
+
+      if (isRecovery) {
         setCurrentView('admin-login');
+        return;
       }
-    }
+
+      if (hash === '#admin') {
+        if (getCurrentUser()) {
+          setCurrentView('admin-panel');
+        } else {
+          setCurrentView('admin-login');
+        }
+      }
+    };
+
+    handleRouteFromUrl();
+    window.addEventListener('hashchange', handleRouteFromUrl);
 
     return () => {
       unsubscribeData();
       unsubscribeAuth();
+      window.removeEventListener('hashchange', handleRouteFromUrl);
     };
   }, []);
 

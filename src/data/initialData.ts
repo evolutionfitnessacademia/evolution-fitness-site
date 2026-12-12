@@ -6,6 +6,7 @@ export const initialSiteData: SiteData = {
     subtitle: 'Musculação e aulas coletivas com acompanhamento de verdade, em um ambiente moderno e acolhedor.',
     primaryButtonText: 'FALAR NO WHATSAPP',
     secondaryButtonText: 'VER MODALIDADES',
+    imageUrl: 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=85',
   },
   about: {
     title: 'A sua evolução começa aqui',

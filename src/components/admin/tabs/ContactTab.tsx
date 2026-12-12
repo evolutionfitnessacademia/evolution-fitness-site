@@ -22,8 +22,9 @@ export const ContactTab: React.FC<ContactTabProps> = ({ contact, onShowToast }) 
     try {
       await updateContactInfo(form);
       onShowToast('Dados de contato atualizados com sucesso!');
-    } catch {
-      onShowToast('Erro ao atualizar contatos.');
+    } catch (err: any) {
+      const msg = err?.message || 'Erro ao atualizar contatos.';
+      onShowToast(msg.startsWith('Erro') ? msg : `Erro ao atualizar contatos: ${msg}`);
     } finally {
       setSaving(false);
     }

@@ -33,54 +33,55 @@ export const Videos: React.FC<VideosProps> = ({ videos, contact }) => {
   };
 
   return (
-    <section id="videos" className="py-24 sm:py-28 md:py-32 lg:py-36 bg-[#0E0E12] border-t border-[#1C1C24]">
+    <section id="videos" className="py-24 sm:py-28 md:py-32 bg-[#0E0E12] border-t border-[#1A1A22]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-3xl mb-16 sm:mb-20">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#16161F] border border-[#262633] text-xs sm:text-[13px] font-semibold text-[#D4D4D8] tracking-[0.06em] uppercase mb-4">
+        <div className="max-w-3xl mb-12 sm:mb-16">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#14141A] border border-[#22222D] text-xs sm:text-[13px] font-semibold text-[#D4D4D8] tracking-[0.06em] uppercase mb-4">
             <Video className="w-3.5 h-3.5 text-[#C8102E]" />
             <span>Vídeos e Treinos</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-[2.625rem] font-bold text-white tracking-[-0.025em] font-display leading-[1.2] mb-4">
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.625rem] font-bold text-white tracking-[-0.03em] font-display leading-[1.18] mb-4">
             A Energia dos Nossos Treinos
           </h2>
           <p className="text-base sm:text-lg text-[#A1A1AA] leading-[1.75] font-normal">
-            Confira como é a dinâmica das nossas aulas e o acompanhamento dos nossos alunos em movimento.
+            Acompanhe a dinâmica das nossas aulas, a orientação técnica e o ambiente motivador da Academia Evolution Fitness.
           </p>
         </div>
 
         {activeVideos.length === 0 ? (
-          <div className="rounded-2xl bg-[#14141B] border border-[#20202A] p-10 sm:p-14 text-center max-w-2xl mx-auto">
-            <div className="w-16 h-16 rounded-2xl bg-[#1A1A24] border border-[#262634] flex items-center justify-center mx-auto mb-6 text-[#94A3B8]">
-              <Film className="w-8 h-8 text-[#C8102E]" />
+          <div className="rounded-2xl bg-[#121217] border border-[#1E1E26] p-9 sm:p-12 text-center max-w-2xl mx-auto">
+            <div className="w-14 h-14 rounded-2xl bg-[#181822] border border-[#242432] flex items-center justify-center mx-auto mb-6">
+              <Film className="w-7 h-7 text-[#C8102E]" />
             </div>
 
-            <h3 className="text-xl sm:text-2xl font-semibold text-white mb-3 font-display tracking-[-0.015em]">
-              Vídeos em Breve
+            <h3 className="text-xl sm:text-2xl font-bold text-white mb-3 font-display tracking-tight">
+              Vídeos em Produção
             </h3>
 
-            <p className="text-sm sm:text-base text-[#A1A1AA] leading-[1.7] mb-8 font-normal">
-              Em breve nossa equipe disponibilizará vídeos com demonstrações de aulas, rotinas de musculação e dicas de evolução. Acompanhe também as atualizações no nosso Instagram!
+            <p className="text-sm sm:text-base text-[#A1A1AA] leading-[1.75] mb-8 font-normal">
+              Novos vídeos de rotinas, demonstrações de aulas e depoimentos em vídeo estão sendo preparados. Acompanhe nossos registros e stories no Instagram oficial!
             </p>
 
             <a
+              id="videos-instagram-btn"
               href={contact.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-[#16161F] hover:bg-[#1E1E28] text-[#CBD5E1] hover:text-white border border-[#272736] px-6 py-3.5 rounded-xl text-sm font-semibold tracking-[0.01em] transition-all"
+              className="inline-flex items-center justify-center gap-2 bg-[#14141A] hover:bg-[#1A1A22] text-[#CBD5E1] hover:text-white border border-[#22222D] hover:border-[#2E2E3C] px-6 py-3.5 sm:py-4 rounded-xl text-sm font-semibold tracking-[0.01em] transition-all"
             >
               <ExternalLink className="w-4 h-4 text-[#C8102E]" />
               <span>Ver Reels no Instagram @evolutionfitness_tr</span>
             </a>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-7 sm:gap-8">
             {activeVideos.map((item) => {
               const isPlaying = playingVideoId === item.id;
 
               return (
                 <div
                   key={item.id}
-                  className="flex flex-col rounded-2xl overflow-hidden bg-[#14141B] border border-[#20202A]"
+                  className="flex flex-col rounded-2xl overflow-hidden bg-[#121217] border border-[#1E1E26]"
                 >
                   <div className="relative aspect-video w-full bg-black">
                     {isPlaying ? (
@@ -129,23 +130,27 @@ export const Videos: React.FC<VideosProps> = ({ videos, contact }) => {
                             loading="lazy"
                           />
                         ) : (
-                          <div className="w-full h-full bg-[#1A1A24] flex items-center justify-center">
+                          <div className="w-full h-full bg-[#181822] flex items-center justify-center">
                             <Film className="w-12 h-12 text-[#444455]" />
                           </div>
                         )}
                         <div className="absolute inset-0 bg-black/40 group-hover:bg-black/20 transition-colors flex items-center justify-center">
-                          <div className="w-16 h-16 rounded-full bg-[#C8102E] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
-                            <Play className="w-7 h-7 text-white ml-1 fill-white" />
+                          <div className="w-14 h-14 rounded-full bg-[#C8102E] flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                            <Play className="w-6 h-6 text-white ml-0.5 fill-white" />
                           </div>
                         </div>
                       </div>
                     )}
                   </div>
 
-                  <div className="p-7 sm:p-8">
-                    <h3 className="text-lg sm:text-xl lg:text-[1.3rem] font-semibold text-white font-display tracking-[-0.015em] mb-2">{item.title}</h3>
+                  <div className="p-6 sm:p-7">
+                    <h3 className="text-lg sm:text-xl font-bold text-white font-display tracking-tight mb-2">
+                      {item.title}
+                    </h3>
                     {item.description && (
-                      <p className="text-sm sm:text-[15px] text-[#A1A1AA] leading-[1.65] font-normal">{item.description}</p>
+                      <p className="text-xs sm:text-sm text-[#A1A1AA] leading-[1.65] font-normal">
+                        {item.description}
+                      </p>
                     )}
                   </div>
                 </div>

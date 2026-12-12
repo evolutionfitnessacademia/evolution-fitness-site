@@ -21,8 +21,9 @@ export const ContentTab: React.FC<ContentTabProps> = ({ hero, about, onShowToast
     try {
       await updateHero(heroForm);
       onShowToast('Conteúdo do Hero atualizado com sucesso!');
-    } catch {
-      onShowToast('Erro ao atualizar o Hero.');
+    } catch (err: any) {
+      const msg = err?.message || 'Erro ao atualizar o Hero.';
+      onShowToast(msg.startsWith('Erro') ? msg : `Erro ao atualizar o Hero: ${msg}`);
     } finally {
       setSavingHero(false);
     }
@@ -30,12 +31,13 @@ export const ContentTab: React.FC<ContentTabProps> = ({ hero, about, onShowToast
 
   const handleSaveAbout = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSavingAbout(false);
+    setSavingAbout(true);
     try {
       await updateAbout(aboutForm);
       onShowToast('Apresentação institucional atualizada com sucesso!');
-    } catch {
-      onShowToast('Erro ao atualizar a apresentação.');
+    } catch (err: any) {
+      const msg = err?.message || 'Erro ao atualizar a apresentação.';
+      onShowToast(msg.startsWith('Erro') ? msg : `Erro ao atualizar a apresentação: ${msg}`);
     } finally {
       setSavingAbout(false);
     }

@@ -12,7 +12,7 @@ import {
   Eye,
 } from 'lucide-react';
 import { GalleryPhoto } from '../../../types';
-import { updateGallery, uploadMediaFile } from '../../../services/dataService';
+import { updateGallery, uploadMediaFile, deleteMediaFile } from '../../../services/dataService';
 import { ConfirmModal } from '../ConfirmModal';
 
 interface PhotosTabProps {
@@ -159,6 +159,11 @@ export const PhotosTab: React.FC<PhotosTabProps> = ({ gallery, onShowToast }) =>
 
   const confirmDelete = async () => {
     if (!deleteTargetId) return;
+
+    const target = items.find((p) => p.id === deleteTargetId);
+    if (target?.imageUrl) {
+      deleteMediaFile(target.imageUrl).catch(() => {});
+    }
 
     const newItems = items
       .filter((p) => p.id !== deleteTargetId)

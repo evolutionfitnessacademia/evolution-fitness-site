@@ -50,18 +50,18 @@ export const Header: React.FC<HeaderProps> = ({ contact, onOpenAdmin, isAdminLog
               </span>
               <span className="w-2 h-2 rounded-full bg-[#C8102E]"></span>
             </div>
-            <span className="text-[10px] sm:text-[11px] font-medium tracking-[0.14em] text-[#94A3B8] uppercase mt-0.5">
+            <span className="text-[11px] font-medium tracking-[0.08em] text-[#94A3B8] uppercase mt-0.5">
               Academia • Três Rios
             </span>
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden xl:flex items-center gap-4 xl:gap-5 2xl:gap-6">
+          <nav className="hidden xl:flex items-center gap-5 2xl:gap-6">
             {navLinks.map((link) => (
               <button
                 key={link.href}
                 onClick={() => handleNavClick(link.href)}
-                className="text-[13px] 2xl:text-[14px] font-medium text-[#A1A1AA] hover:text-white transition-colors cursor-pointer py-1 tracking-normal whitespace-nowrap"
+                className="text-[14px] 2xl:text-[15px] font-medium text-[#A1A1AA] hover:text-white transition-colors cursor-pointer py-1 tracking-[-0.01em] whitespace-nowrap"
               >
                 {link.label}
               </button>
@@ -98,10 +98,10 @@ export const Header: React.FC<HeaderProps> = ({ contact, onOpenAdmin, isAdminLog
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-[#C8102E] hover:bg-[#A60D24] text-white px-5 py-2.5 rounded-xl font-semibold text-xs xl:text-sm tracking-[0.02em] whitespace-nowrap shrink-0 transition-all shadow-sm active:scale-95"
+              className="inline-flex items-center justify-center gap-2 bg-[#C8102E] hover:bg-[#A60D24] text-white px-5 py-2.5 rounded-xl font-semibold text-[14px] tracking-[0.01em] whitespace-nowrap shrink-0 transition-all shadow-sm active:scale-95"
             >
               <MessageCircle className="w-4 h-4 shrink-0" />
-              <span className="whitespace-nowrap">FALAR NO WHATSAPP</span>
+              <span className="whitespace-nowrap">Falar no WhatsApp</span>
             </a>
           </div>
 
