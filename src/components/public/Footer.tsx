@@ -1,5 +1,5 @@
 import React from 'react';
-import { Instagram, MessageCircle, Lock, MapPin, Phone } from 'lucide-react';
+import { Instagram, MessageCircle, Lock, MapPin, Phone, CreditCard } from 'lucide-react';
 import { ContactInfo } from '../../types';
 
 interface FooterProps {
@@ -89,6 +89,10 @@ export const Footer: React.FC<FooterProps> = ({ contact, onOpenAdmin }) => {
                 >
                   {contact.instagramHandle}
                 </a>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <CreditCard className="w-4 h-4 text-[#C8102E] shrink-0" />
+                <span>Aceitamos crédito, débito, NFC e Pix</span>
               </div>
             </div>
           </div>
