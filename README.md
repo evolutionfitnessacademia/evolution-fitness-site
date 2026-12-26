@@ -24,7 +24,6 @@ O projeto conta com:
   - Musculação
   - GAP
   - Spinning
-  - Glúteos
   - Circuito
   - Body Pump
   - Aulas coletivas

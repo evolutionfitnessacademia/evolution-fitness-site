@@ -127,6 +127,30 @@ function safeSetLocalStorage(key: string, value: string): boolean {
   }
 }
 
+
+// Migração única (2026-12-16): lista oficial de modalidades aprovada pela
+// administração. Só atua na assinatura legada (Body Pump presente e Funcional
+// ausente); preserva descrições existentes e o painel passa a exibir/salvar a
+// lista oficial, persistindo no Supabase no próximo salvamento do admin.
+// Atualização 2026-12-21: Glúteos retirado como modalidade separada (GAP já
+// indica); filtrado de qualquer lista vinda do Supabase/localStorage, para a
+// fonte real deixar de exibi-lo e o próximo salvamento persistir sem ele.
+function migrateLegacyModalities(modalities: Modality[] | undefined): Modality[] {
+  if (!Array.isArray(modalities) || modalities.length === 0) return initialSiteData.modalities;
+  const withoutGluteos = modalities.filter((m) => m.id !== 'gluteos' && m.name !== 'Glúteos');
+  const ids = new Set(withoutGluteos.map((m) => m.id));
+  if (!ids.has('body-pump') || ids.has('funcional')) return withoutGluteos;
+  const byId = new Map(withoutGluteos.map((m) => [m.id, m]));
+  return initialSiteData.modalities.map((official) => {
+    const existing = byId.get(official.id);
+    if (!existing) return official;
+    const description = official.id === 'jump'
+      ? official.description
+      : (existing.description || official.description);
+    return { ...official, description, isActive: true, isReturningSoon: false };
+  });
+}
+
 // Helper for local storage retrieval
 export function getLocalData(): SiteData {
   if (memoryCache) {
@@ -178,7 +202,7 @@ export function getLocalData(): SiteData {
     const merged: SiteData = {
       hero: { ...initialSiteData.hero, ...(parsed.hero || {}) },
       about: { ...initialSiteData.about, ...(parsed.about || {}) },
-      modalities: parsed.modalities || initialSiteData.modalities,
+      modalities: migrateLegacyModalities(parsed.modalities),
       gallery: resolvedGallery,
       videos: parsed.videos || initialSiteData.videos,
       testimonials: parsed.testimonials || initialSiteData.testimonials,
@@ -231,7 +255,7 @@ function normalizeSiteContent(rawContent: Record<string, unknown> | null | undef
   return {
     hero: { ...initialSiteData.hero, ...((rawContent.hero as object) || {}) },
     about: { ...initialSiteData.about, ...((rawContent.about as object) || {}) },
-    modalities: (rawContent.modalities as Modality[]) || initialSiteData.modalities,
+    modalities: migrateLegacyModalities(rawContent.modalities as Modality[] | undefined),
     gallery: galleryData,
     videos: (rawContent.videos as VideoItem[]) || initialSiteData.videos,
     testimonials: (rawContent.testimonials as Testimonial[]) || initialSiteData.testimonials,
@@ -430,94 +454,61 @@ export async function resetToConfirmedData(): Promise<void> {
   }
 }
 
-// Helper to downscale large photos for local fallback storage
-function compressImageFile(file: File, maxDim = 1280, quality = 0.82): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const img = new Image();
-    const url = URL.createObjectURL(file);
-    img.onload = () => {
-      URL.revokeObjectURL(url);
-      let { width, height } = img;
-      if (width > maxDim || height > maxDim) {
-        if (width > height) {
-          height = Math.round((height * maxDim) / width);
-          width = maxDim;
-        } else {
-          width = Math.round((width * maxDim) / height);
-          height = maxDim;
-        }
-      }
-      const canvas = document.createElement('canvas');
-      canvas.width = width;
-      canvas.height = height;
-      const ctx = canvas.getContext('2d');
-      if (!ctx) {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result as string);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
-        return;
-      }
-      ctx.drawImage(img, 0, 0, width, height);
-      resolve(canvas.toDataURL('image/jpeg', quality));
-    };
-    img.onerror = () => {
-      URL.revokeObjectURL(url);
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    };
-    img.src = url;
-  });
-}
-
-// Upload helper for photos, cover images, or video files via internal API (/api/media/upload)
+// Upload de mídia em duas etapas:
+// 1) a API do site, autenticada como admin, gera uma URL assinada;
+// 2) o navegador envia o arquivo direto ao Supabase Storage.
+// Assim vídeos e fotos não atravessam a função serverless da Vercel, cujo
+// limite de payload causava falhas em arquivos acima de cerca de 4,5MB.
 export async function uploadMediaFile(
   file: File,
   folder: 'gallery' | 'videos' | 'covers' | 'testimonials'
 ): Promise<string> {
-  try {
-    const formData = new FormData();
-    formData.append('file', file);
-    formData.append('folder', folder);
-
-    const token = getAuthToken();
-    const headers: Record<string, string> = {};
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
-    }
-
-    const response = await fetch('/api/media/upload', {
-      method: 'POST',
-      headers,
-      credentials: 'include',
-      body: formData,
-    });
-
-    const data = await response.json().catch(() => ({}));
-
-    if (response.ok && data.success && data.publicUrl) {
-      return data.publicUrl;
-    }
-
-    throw new Error(data.error || 'Falha no upload para o servidor.');
-  } catch (err: any) {
-    console.warn('[Media Upload] Fallback local para arquivo:', err?.message);
-
-    if (file.type.startsWith('image/')) {
-      try {
-        return await compressImageFile(file);
-      } catch {}
-    }
-
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(reader.result as string);
-      reader.onerror = (e) => reject(e);
-      reader.readAsDataURL(file);
-    });
+  const token = getAuthToken();
+  const headers: Record<string, string> = {
+    'Content-Type': 'application/json',
+  };
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
   }
+
+  const signResponse = await fetch('/api/media/sign-upload', {
+    method: 'POST',
+    headers,
+    credentials: 'include',
+    body: JSON.stringify({
+      folder,
+      fileName: file.name,
+      fileSize: file.size,
+      contentType: file.type,
+    }),
+  });
+
+  const signData = await signResponse.json().catch(() => ({}));
+  if (!signResponse.ok || !signData.success || !signData.signedUrl || !signData.publicUrl) {
+    throw new Error(signData.error || 'Falha ao autorizar o upload.');
+  }
+
+  // Mesmo formato multipart usado pelo uploadToSignedUrl do Supabase JS.
+  const formData = new FormData();
+  formData.append('cacheControl', '3600');
+  formData.append('', file);
+
+  const uploadResponse = await fetch(signData.signedUrl, {
+    method: 'PUT',
+    headers: {
+      'x-upsert': 'false',
+    },
+    body: formData,
+  });
+
+  if (!uploadResponse.ok) {
+    const uploadData = await uploadResponse.json().catch(() => ({}));
+    throw new Error(
+      uploadData.message || uploadData.error || 'Falha no upload direto para o armazenamento.'
+    );
+  }
+
+  return signData.publicUrl;
 }
 
 // Helper to remove media file via internal API (/api/media)

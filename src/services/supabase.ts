@@ -15,7 +15,7 @@ let cachedStatus: BackendStatus = {
   configured: true,
   hasUrl: true,
   hasKey: true,
-  adminEmail: 'evolutionfitnesstresrios@gmail.com',
+  adminEmail: 'administrador do site',
 };
 
 let statusPromise: Promise<BackendStatus> | null = null;
@@ -33,7 +33,7 @@ export async function checkBackendStatus(): Promise<BackendStatus> {
         configured: Boolean(data.configured),
         hasUrl: Boolean(data.hasUrl),
         hasKey: Boolean(data.hasKey),
-        adminEmail: data.adminEmail || 'evolutionfitnesstresrios@gmail.com',
+        adminEmail: data.adminEmail || 'administrador do site',
       };
       return cachedStatus;
     })

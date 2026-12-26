@@ -8,6 +8,7 @@ import { Header } from './components/public/Header';
 import { Hero } from './components/public/Hero';
 import { About } from './components/public/About';
 import { Modalities } from './components/public/Modalities';
+import { Faq } from './components/public/Faq';
 import { Philosophy } from './components/public/Philosophy';
 import { Gallery } from './components/public/Gallery';
 import { Videos } from './components/public/Videos';
@@ -142,11 +143,18 @@ export default function App() {
         isAdminLoggedIn={Boolean(currentUser)}
       />
 
+      {new Date() < new Date('2027-01-04T00:00:00-03:00') && (
+        <div className="mt-20 bg-[#C8102E] text-white text-center text-sm sm:text-base font-medium px-4 py-3">
+          Horários de fim de ano: 24/12 08h–13h · 25/12 fechada · 26/12 08h–13h · 27/12 fechada · 28 e 29/12 08h–13h e 15h–20h · 30/12 08h–13h · 31/12 a 03/01 fechada. Retornamos ao horário normal em 04/01/2027. Feliz Natal!
+        </div>
+      )}
+
       {/* Main Sections */}
       <main className="flex-1">
         <Hero hero={data.hero} contact={data.contact} />
         <About about={data.about} />
         <Modalities modalities={data.modalities} contact={data.contact} />
+        <Faq />
         <Philosophy contact={data.contact} />
         <Gallery gallery={data.gallery} contact={data.contact} />
         <Videos videos={data.videos} contact={data.contact} />
