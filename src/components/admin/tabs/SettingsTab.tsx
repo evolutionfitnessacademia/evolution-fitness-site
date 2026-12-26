@@ -21,7 +21,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ onShowToast }) => {
     configured: isSupabaseConfigured(),
     hasUrl: true,
     hasKey: true,
-    adminEmail: 'evolutionfitnesstresrios@gmail.com',
+    adminEmail: 'administrador do site',
   });
 
   useEffect(() => {

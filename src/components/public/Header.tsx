@@ -42,8 +42,14 @@ export const Header: React.FC<HeaderProps> = ({ contact, onOpenAdmin, isAdminLog
           <a
             href="#inicio"
             id="header-brand-link"
-            className="flex flex-col group transition-opacity hover:opacity-90 shrink-0"
+            className="flex items-center gap-3 group transition-opacity hover:opacity-90 shrink-0"
           >
+            <img
+              src="/logo.png"
+              alt="Logo Evolution Fitness"
+              className="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover ring-2 ring-[#C8102E] shrink-0"
+            />
+            <span className="flex flex-col">
             <div className="flex items-center gap-1.5">
               <span className="text-xl sm:text-[1.375rem] font-bold tracking-[-0.03em] text-white font-display leading-none">
                 EVOLUTION
@@ -52,6 +58,7 @@ export const Header: React.FC<HeaderProps> = ({ contact, onOpenAdmin, isAdminLog
             </div>
             <span className="text-[11px] font-medium tracking-[0.08em] text-[#94A3B8] uppercase mt-0.5">
               Academia • Três Rios
+            </span>
             </span>
           </a>
 

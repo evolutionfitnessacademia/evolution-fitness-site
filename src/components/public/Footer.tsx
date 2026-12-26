@@ -16,7 +16,12 @@ export const Footer: React.FC<FooterProps> = ({ contact, onOpenAdmin }) => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-16">
           {/* Col 1: Brand & Philosophy */}
           <div className="lg:col-span-1">
-            <div className="flex items-center gap-2 mb-2">
+            <div className="flex items-center gap-3 mb-2">
+              <img
+                src="/logo.png"
+                alt="Logo Evolution Fitness"
+                className="w-11 h-11 rounded-full object-cover ring-2 ring-[#C8102E] shrink-0"
+              />
               <span className="text-xl font-bold tracking-[-0.02em] text-white font-display">
                 EVOLUTION
               </span>

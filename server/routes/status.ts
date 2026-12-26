@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getSupabaseServerConfig, ADMIN_EMAIL } from '../supabaseServer';
+import { getSupabaseServerConfig } from '../supabaseServer';
 
 export const statusRouter = Router();
 
@@ -16,7 +16,6 @@ statusRouter.get('/', (_req, res) => {
     hasUrl: Boolean(url),
     hasKey: Boolean(anonKey),
     urlMasked: url ? url.replace(/(https?:\/\/).*/, '$1***.supabase.co') : '',
-    adminEmail: ADMIN_EMAIL,
     serverTime: new Date().toISOString(),
   });
 });

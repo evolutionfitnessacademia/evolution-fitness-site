@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
   getServerSupabaseClient,
+  getSupabaseServerConfig,
   isServerSupabaseConfigured,
   ADMIN_EMAIL,
   authenticateAdminRequest,
@@ -386,24 +387,32 @@ authRouter.post('/update-password', async (req, res) => {
       });
     }
 
-    // Inicializa o cliente do Supabase passando o token de recuperação para o cabeçalho Authorization
-    const supabase = getServerSupabaseClient(token);
-    if (!supabase) {
-      return res.status(500).json({
-        success: false,
-        error: 'Falha ao inicializar o cliente Supabase autenticado.',
-      });
-    }
-
-    const { error } = await supabase.auth.updateUser({
-      password: String(password),
+    // Atualiza a senha via REST direto do Supabase Auth.
+    // supabase.auth.updateUser() exige uma sessão no cliente (setSession);
+    // apenas o header Authorization gera "Auth session missing!".
+    // O PUT /auth/v1/user aceita o access token de recuperação no Bearer.
+    const { url: supabaseUrl, anonKey } = getSupabaseServerConfig();
+    const updateRes = await fetch(`${supabaseUrl}/auth/v1/user`, {
+      method: 'PUT',
+      headers: {
+        apikey: anonKey,
+        Authorization: `Bearer ${token}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ password: String(password) }),
     });
 
-    if (error) {
-      console.warn('[Server Auth] Erro ao atualizar senha no Supabase:', error.message);
-      const errorMsg = error.message || '';
+    if (!updateRes.ok) {
+      const errData: any = await updateRes.json().catch(() => ({}));
+      const errorMsg = String(errData?.msg || errData?.message || errData?.error_description || '');
+      const errorCode = String(errData?.error_code || errData?.code || '');
+      console.warn('[Server Auth] Erro ao atualizar senha no Supabase:', errorCode, errorMsg);
 
-      if (errorMsg.toLowerCase().includes('same_password') || errorMsg.toLowerCase().includes('different')) {
+      if (
+        errorCode.toLowerCase().includes('same_password') ||
+        errorMsg.toLowerCase().includes('same_password') ||
+        errorMsg.toLowerCase().includes('different')
+      ) {
         return res.status(400).json({
           success: false,
           error: 'A nova senha deve ser diferente da senha anterior.',
@@ -411,9 +420,11 @@ authRouter.post('/update-password', async (req, res) => {
       }
 
       if (
+        updateRes.status === 401 ||
         errorMsg.toLowerCase().includes('token is expired') ||
         errorMsg.toLowerCase().includes('invalid token') ||
-        errorMsg.toLowerCase().includes('jwt expired')
+        errorMsg.toLowerCase().includes('jwt expired') ||
+        errorMsg.toLowerCase().includes('invalid jwt')
       ) {
         return res.status(401).json({
           success: false,
@@ -423,7 +434,7 @@ authRouter.post('/update-password', async (req, res) => {
 
       return res.status(400).json({
         success: false,
-        error: error.message || 'Falha ao atualizar a senha no Supabase Authentication.',
+        error: errorMsg || 'Falha ao atualizar a senha no Supabase Authentication.',
       });
     }
 

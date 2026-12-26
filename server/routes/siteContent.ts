@@ -40,8 +40,22 @@ function persistLocalStoredContent(content: Record<string, unknown>): void {
 }
 
 let cachedSiteContentId: string | null = null;
-let cachedContent: Record<string, unknown> =
-  loadLocalStoredContent() || (initialSiteData as unknown as Record<string, unknown>);
+// 2026-12-21: Glúteos retirado como modalidade separada (GAP já indica).
+// Filtra da fonte servida mesmo se o registro no Supabase ainda o contiver;
+// o próximo salvamento do admin persiste a lista sem ele.
+function withoutGluteosModality(content: Record<string, unknown>): Record<string, unknown> {
+  const modalities = content.modalities;
+  if (!Array.isArray(modalities)) return content;
+  return {
+    ...content,
+    modalities: modalities.filter(
+      (m: any) => m && m.id !== 'gluteos' && m.name !== 'Glúteos'
+    ),
+  };
+}
+let cachedContent: Record<string, unknown> = withoutGluteosModality(
+  loadLocalStoredContent() || (initialSiteData as unknown as Record<string, unknown>)
+);
 let lastFetchedAt = 0;
 const CACHE_TTL_MS = 20000;
 
@@ -148,11 +162,11 @@ siteContentRouter.get('/', async (_req, res) => {
         mergedHero.imageUrl = data.image_url;
       }
 
-      rawContent = {
+      rawContent = withoutGluteosModality({
         ...initialSiteData,
         ...rawContent,
         hero: mergedHero,
-      };
+      });
 
       cachedContent = rawContent;
       persistLocalStoredContent(rawContent);
@@ -208,7 +222,10 @@ siteContentRouter.put('/', async (req, res) => {
       });
     }
 
-    const { content } = req.body || {};
+    const { content: rawPutContent } = req.body || {};
+    const content = rawPutContent && typeof rawPutContent === 'object'
+      ? withoutGluteosModality(rawPutContent)
+      : rawPutContent;
     if (!content || typeof content !== 'object' || Object.keys(content).length === 0) {
       return res.status(400).json({
         success: false,
